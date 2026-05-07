@@ -1,0 +1,107 @@
+🛒 Amazon Sales Dataset — Interactive Dashboard
+
+An end-to-end EDA + analytics dashboard built with Streamlit and Plotly
+
+# 🛒 Amazon Sales Dataset — Interactive Dashboard
+
+> An end-to-end EDA + analytics dashboard built with **Streamlit** and **Plotly**,
+> designed as a GitHub portfolio project for data analysts.
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?logo=streamlit)
+![Plotly](https://img.shields.io/badge/Plotly-5.20%2B-3F4F75?logo=plotly)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+---
+
+## 📸 Dashboard Preview
+
+| Section | Charts |
+|---------|--------|
+| **KPI Cards** | Products · Revenue · Avg Rating · Reviews · Avg Discount |
+| **Sales & Revenue** | Top-10 categories bar · Revenue donut · Price-distribution box |
+| **Product Performance** | Price vs Rating scatter · Top-10 products · Discount histogram |
+| **Ratings & Reviews** | Avg rating by category · Star breakdown · Discount vs Rating scatter · Word Cloud |
+| **Advanced Insights** | Category × Discount heatmap · Revenue treemap · Price→Review funnel |
+
+---
+
+## 🗂️ Dataset
+
+**Source:** [Kaggle – Amazon Sales Dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset)
+
+| Column | Description |
+|--------|-------------|
+| `product_id` | Unique product identifier |
+| `product_name` | Full product name |
+| `category` | Pipe-delimited category path |
+| `actual_price` | Original price (₹) |
+| `discounted_price` | Price after discount (₹) |
+| `discount_percentage` | Discount % |
+| `rating` | Average product rating (1–5) |
+| `rating_count` | Number of ratings |
+| `review_content` | User review text |
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# 1. Clone
+git clone https://github.com/YOUR_USERNAME/amazon-sales-dashboard.git
+cd amazon-sales-dashboard
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Add dataset
+#    Download amazon.csv from Kaggle and place it in the project root
+
+# 4. Run
+streamlit run amazon_dashboard.py
+```
+
+The app opens at **http://localhost:8501**
+
+---
+
+## 📁 Project Structure
+
+```
+amazon-sales-dashboard/
+├── amazon_dashboard.py   ← main Streamlit app
+├── requirements.txt      ← Python dependencies
+├── README.md
+└── amazon.csv            ← dataset (download from Kaggle, not committed)
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Tool | Purpose |
+|------|---------|
+| `pandas` | Data loading, cleaning, aggregation |
+| `plotly.express` | Interactive charts |
+| `streamlit` | Web dashboard UI |
+| `wordcloud` | Review text visualisation |
+| `matplotlib` | Word cloud rendering |
+
+---
+
+## 💡 Key Insights Surfaced
+
+- Electronics dominates revenue share by a wide margin
+- Products in the 40–60% discount range maintain the best average ratings
+- Price and rating have a weak negative correlation — expensive ≠ better rated
+- Top-reviewed products skew heavily toward cables/accessories (high volume, low price)
+
+---
+
+## 📜 License
+
+MIT — free to use, modify, and distribute.
+
+---
+
+*Built with ❤️ using Streamlit + Plotly | Dataset © CC BY-NC-SA 4.0*
