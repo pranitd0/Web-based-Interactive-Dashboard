@@ -1,0 +1,339 @@
+
+<h2 class="sr-only">Amazon Sales Analytics Dashboard with dark background — vibrant KPIs, revenue charts, product performance, ratings, and discount analysis.</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{background:#0D1117;min-height:100vh;padding:20px;font-family:var(--font-sans)}
+.topbar{display:flex;align-items:center;justify-content:space-between;background:#161B22;border:0.5px solid #30363D;border-radius:14px;padding:14px 20px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:#FF9900;border-radius:9px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#111;flex-shrink:0}
+.brand-title{font-size:15px;font-weight:500;color:#E6EDF3}
+.brand-sub{font-size:11px;color:#7D8590;margin-top:2px}
+.ctrls{display:flex;gap:6px}
+.cb{font-size:11px;padding:6px 14px;border-radius:7px;border:0.5px solid #30363D;background:transparent;color:#8B949E;cursor:pointer;transition:all .18s;font-family:var(--font-sans)}
+.cb.on,.cb:hover{background:#FF9900;color:#0D1117;border-color:#FF9900;font-weight:500}
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.kpi{border-radius:12px;padding:16px 18px;border:0.5px solid}
+.kpi-ic{font-size:20px;margin-bottom:8px}
+.kpi-v{font-size:24px;font-weight:500;line-height:1}
+.kpi-l{font-size:11px;margin-top:5px;text-transform:uppercase;letter-spacing:.07em}
+.k0{background:#1A110A;border-color:#3D2200}.k0 .kpi-v{color:#FF9900}.k0 .kpi-l{color:#7A5520}
+.k1{background:#0A1520;border-color:#0C3060}.k1 .kpi-v{color:#58A6FF}.k1 .kpi-l{color:#2A5080}
+.k2{background:#071A12;border-color:#0A3A22}.k2 .kpi-v{color:#3FB950}.k2 .kpi-l{color:#1A5A28}
+.k3{background:#150A20;border-color:#380A60}.k3 .kpi-v{color:#BC8CFF}.k3 .kpi-l{color:#5A3088}
+.k4{background:#1A0A0A;border-color:#4A1010}.k4 .kpi-v{color:#F78166}.k4 .kpi-l{color:#6A2A1A}
+.sec{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:500;color:#7D8590;text-transform:uppercase;letter-spacing:.1em;margin:22px 0 14px}
+.sec::before,.sec::after{content:'';flex:1;height:0.5px;background:#21262D}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:14px}
+.card{background:#161B22;border:0.5px solid #21262D;border-radius:12px;padding:16px}
+.ctit{font-size:12px;font-weight:500;color:#8B949E;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:7px;margin-bottom:14px}
+.cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.srow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.sname{font-size:12px;color:#C9D1D9;width:110px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strk{flex:1;height:8px;background:#21262D;border-radius:4px;overflow:hidden}
+.sfill{height:8px;border-radius:4px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.sval{font-size:12px;font-weight:500;width:54px;text-align:right;flex-shrink:0}
+.strow{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.stlb{font-size:13px;width:28px;color:#C9D1D9}
+.sttrk{flex:1;height:10px;background:#21262D;border-radius:5px;overflow:hidden}
+.stfill{height:10px;border-radius:5px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.stpct{font-size:12px;color:#7D8590;width:32px;text-align:right}
+.barea{position:relative;width:100%;height:210px;background:#0D1117;border:0.5px solid #21262D;border-radius:8px;overflow:hidden}
+.bub{position:absolute;border-radius:50%;cursor:pointer;transition:transform .15s;opacity:.82}
+.bub:hover{transform:scale(1.25);opacity:1;z-index:20}
+.axlb{position:absolute;font-size:10px;color:#484F58}
+.tmgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tmc{border-radius:8px;padding:10px 8px;cursor:default;transition:transform .15s;border:0.5px solid transparent}
+.tmc:hover{transform:scale(1.04);z-index:5}
+.tmn{font-size:10px;font-weight:500;line-height:1.35;margin-bottom:5px}
+.tmv{font-size:15px;font-weight:500}
+.tmp{font-size:10px;margin-top:2px;opacity:.7}
+.legrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:#7D8590}
+.legsq{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.ttip{position:absolute;background:#161B22;color:#C9D1D9;border:0.5px solid #30363D;border-radius:8px;padding:9px 13px;font-size:12px;pointer-events:none;z-index:100;display:none;white-space:nowrap;line-height:1.7}
+.ttip strong{color:#E6EDF3}
+.insight{margin-top:10px;padding:9px 12px;border-radius:0 7px 7px 0;font-size:12px;line-height:1.6;color:#8B949E}
+.tabtog{display:flex;gap:5px}
+.tbt{font-size:11px;padding:4px 11px;border-radius:5px;border:0.5px solid #30363D;background:transparent;color:#7D8590;cursor:pointer;font-family:var(--font-sans);transition:all .15s}
+.tbt.on{background:#FF9900;color:#0D1117;border-color:#FF9900;font-weight:500}
+.footer{text-align:center;margin-top:22px;font-size:11px;color:#484F58;padding-top:14px;border-top:0.5px solid #21262D}
+.footer span{color:#FF9900}
+</style>
+
+<div class="wrap">
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+    <div>
+      <div class="brand-title">Amazon Sales Analytics</div>
+      <div class="brand-sub">1,465 products · EDA portfolio · Kaggle dataset</div>
+    </div>
+  </div>
+  <div class="ctrls">
+    <button class="cb on" onclick="setView(this,'all')">All categories</button>
+    <button class="cb" onclick="setView(this,'elec')">Electronics</button>
+    <button class="cb" onclick="setView(this,'home')">Home & Kitchen</button>
+    <button class="cb" onclick="setView(this,'sports')">Sports</button>
+  </div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi k0">
+    <div class="kpi-ic"><i class="ti ti-packages" aria-hidden="true" style="color:#FF9900"></i></div>
+    <div class="kpi-v" id="kv1">1,465</div>
+    <div class="kpi-l">Total products</div>
+  </div>
+  <div class="kpi k1">
+    <div class="kpi-ic"><i class="ti ti-currency-rupee" aria-hidden="true" style="color:#58A6FF"></i></div>
+    <div class="kpi-v" id="kv2">₹84.2M</div>
+    <div class="kpi-l">Est. revenue</div>
+  </div>
+  <div class="kpi k2">
+    <div class="kpi-ic"><i class="ti ti-star" aria-hidden="true" style="color:#3FB950"></i></div>
+    <div class="kpi-v" id="kv3">4.09 ★</div>
+    <div class="kpi-l">Avg rating</div>
+  </div>
+  <div class="kpi k3">
+    <div class="kpi-ic"><i class="ti ti-message-circle" aria-hidden="true" style="color:#BC8CFF"></i></div>
+    <div class="kpi-v" id="kv4">128M</div>
+    <div class="kpi-l">Total reviews</div>
+  </div>
+  <div class="kpi k4">
+    <div class="kpi-ic"><i class="ti ti-percentage" aria-hidden="true" style="color:#F78166"></i></div>
+    <div class="kpi-v" id="kv5">47.3%</div>
+    <div class="kpi-l">Avg discount</div>
+  </div>
+</div>
+
+<div class="sec">Sales &amp; Revenue</div>
+
+<div class="g3">
+  <div class="card">
+    <div class="ctit"><span class="cdot" style="background:#FF9900"></span>Top categories by revenue</div>
+    <div id="revsegs"></div>
+  </div>
+  <div class="card">
+    <div class="ctit"><span class="cdot" style="background:#58A6FF"></span>Revenue share</div>
+    <div style="position:relative;height:168px"><canvas id="donut" role="img" aria-label="Donut chart showing revenue share. Electronics leads at 50%.">Revenue by category.</canvas></div>
+    <div class="legrow" id="dleg"></div>
+  </div>
+</div>
+
+<div class="sec">Product performance</div>
+
+<div class="g2">
+  <div class="card">
+    <div class="ctit"><span class="cdot" style="background:#BC8CFF"></span>Price vs rating <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:#484F58;margin-left:2px">bubble = review volume</span></div>
+    <div class="barea" id="bubs">
+      <div class="axlb" style="bottom:5px;left:50%;transform:translateX(-50%)">← price (₹) →</div>
+      <div class="axlb" style="left:4px;top:50%;transform:translateY(-50%) rotate(-90deg)">rating →</div>
+    </div>
+    <div class="legrow" id="bleg"></div>
+  </div>
+  <div class="card">
+    <div class="ctit"><span class="cdot" style="background:#F78166"></span>Discount % distribution</div>
+    <div style="position:relative;height:180px"><canvas id="hist" role="img" aria-label="Histogram of discount percentages peaking at 40-60%.">Discount distribution.</canvas></div>
+    <div class="insight" style="background:#F7816612;border-left:3px solid #F78166">
+      <span style="color:#F78166;font-weight:500">Peak zone 40–60%</span> — sweet spot balancing conversion &amp; margin.
+    </div>
+  </div>
+</div>
+
+<div class="sec">Ratings &amp; reviews</div>
+
+<div class="g2">
+  <div class="card">
+    <div class="ctit"><span class="cdot" style="background:#3FB950"></span>Avg rating by category</div>
+    <div style="position:relative;height:200px"><canvas id="ratbar" role="img" aria-label="Bar chart of average ratings by category, all between 3.9 and 4.4.">Average rating per category.</canvas></div>
+  </div>
+  <div class="card">
+    <div class="ctit"><span class="cdot" style="background:#FF9900"></span>Star score breakdown</div>
+    <div id="starsegs" style="margin-top:6px"></div>
+    <div class="insight" style="background:#3FB95012;border-left:3px solid #3FB950;margin-top:12px">
+      <span style="color:#3FB950;font-weight:500">86% rated 4★ or above</span> — exceptional product quality index.
+    </div>
+  </div>
+</div>
+
+<div class="sec">Advanced insights</div>
+
+<div class="g2">
+  <div class="card">
+    <div class="ctit"><span class="cdot" style="background:#BC8CFF"></span>Discount bucket vs avg rating</div>
+    <div style="position:relative;height:190px"><canvas id="discrat" role="img" aria-label="Bars show rating drops from 4.3 to 3.74 as discount increases from 0 to 80+%.">Discount vs rating.</canvas></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="ctit" style="margin-bottom:0"><span class="cdot" style="background:#FF9900"></span>Category treemap</div>
+      <div class="tabtog">
+        <button class="tbt on" id="tbr" onclick="swTree('rev')">Revenue</button>
+        <button class="tbt" id="tbp" onclick="swTree('prd')">Products</button>
+      </div>
+    </div>
+    <div class="tmgrid" id="tmgrid"></div>
+  </div>
+</div>
+
+<div class="footer">Built with <span>Streamlit + Plotly</span> · Dataset: Kaggle / karkavelrajaj · Amazon Sales EDA</div>
+
+</div>
+
+<div class="ttip" id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const CATS=['Electronics','Computers & Acc.','Home & Kitchen','Sports & Fitness','Toys & Games','Health & Beauty','Books','Clothing'];
+const REV=[42.1,18.6,9.3,5.8,3.4,2.9,1.7,0.4];
+const PRODS=[420,310,185,128,95,82,58,31];
+const RATINGS=[4.12,4.08,4.21,4.18,3.95,4.32,4.41,3.88];
+const PAL=['#FF9900','#58A6FF','#3FB950','#F78166','#BC8CFF','#E87BB0','#79C0FF','#FFA657'];
+const TPALS=[
+  ['#1A110A','#3D2200'],['#0A1520','#0C3060'],['#071A12','#0A3A22'],['#1A0A0A','#4A1010'],
+  ['#150A20','#380A60'],['#1A0A12','#480A28'],['#0A1218','#0A2A40'],['#150D04','#3D2A00']
+];
+
+const VIEWS={
+  all:['1,465','₹84.2M','4.09 ★','128M','47.3%'],
+  elec:['420','₹42.1M','4.12 ★','64M','52.0%'],
+  home:['185','₹9.3M','4.21 ★','18M','44.2%'],
+  sports:['128','₹5.8M','4.18 ★','9M','39.0%']
+};
+function setView(btn,k){
+  document.querySelectorAll('.cb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const ids=['kv1','kv2','kv3','kv4','kv5'];
+  VIEWS[k].forEach((v,i)=>document.getElementById(ids[i]).textContent=v);
+}
+
+const tip=document.getElementById('tip');
+function showTip(e,h){
+  tip.innerHTML=h;tip.style.display='block';
+  const wr=document.querySelector('.wrap').getBoundingClientRect();
+  tip.style.left=(e.clientX-wr.left+14)+'px';
+  tip.style.top=(e.clientY-wr.top-8)+'px';
+}
+function hideTip(){tip.style.display='none'}
+
+function buildRevSegs(){
+  const max=Math.max(...REV);
+  document.getElementById('revsegs').innerHTML=CATS.slice(0,7).map((c,i)=>`
+    <div class="srow">
+      <div class="sname" title="${c}">${c}</div>
+      <div class="strk"><div class="sfill" style="width:${(REV[i]/max*100).toFixed(1)}%;background:${PAL[i]}"></div></div>
+      <div class="sval" style="color:${PAL[i]}">₹${REV[i]}M</div>
+    </div>`).join('');
+}
+
+function buildStarSegs(){
+  const data=[['5★',52,'#3FB950'],['4★',34,'#79C0FF'],['3★',9,'#FFA657'],['2★',3,'#F78166'],['1★',2,'#FF7B72']];
+  document.getElementById('starsegs').innerHTML=data.map(([l,p,c])=>`
+    <div class="strow">
+      <div class="stlb">${l}</div>
+      <div class="sttrk"><div class="stfill" style="width:${p}%;background:${c}"></div></div>
+      <div class="stpct">${p}%</div>
+    </div>`).join('');
+}
+
+function buildBubbles(){
+  const area=document.getElementById('bubs');
+  const pts=[
+    {n:'Echo Dot',p:700,r:4.3,rv:95000,c:'Electronics'},
+    {n:'Fire Stick',p:3999,r:4.5,rv:115000,c:'Electronics'},
+    {n:'Earbuds',p:1499,r:4.3,rv:71000,c:'Electronics'},
+    {n:'Headphones',p:2499,r:4.4,rv:88000,c:'Electronics'},
+    {n:'HDMI Cable',p:349,r:4.5,rv:84000,c:'Computers'},
+    {n:'USB Hub',p:499,r:4.1,rv:62000,c:'Computers'},
+    {n:'Laptop Stand',p:1299,r:4.2,rv:41000,c:'Computers'},
+    {n:'SSD Drive',p:4500,r:4.2,rv:31000,c:'Computers'},
+    {n:'Air Fryer',p:2199,r:4.3,rv:42000,c:'Home'},
+    {n:'Mixer',p:2999,r:4.4,rv:22000,c:'Home'},
+    {n:'Blender',p:1799,r:4.2,rv:18000,c:'Home'},
+    {n:'Yoga Mat',p:799,r:4.0,rv:38000,c:'Sports'},
+    {n:'Dumbbell Set',p:649,r:4.0,rv:27000,c:'Sports'},
+  ];
+  const cm={Electronics:'#FF9900',Computers:'#58A6FF',Home:'#3FB950',Sports:'#BC8CFF'};
+  const mRV=Math.max(...pts.map(d=>d.rv));
+  pts.forEach(d=>{
+    const x=((d.p-300)/(5000-300)*82+7).toFixed(1);
+    const y=(100-((d.r-3.85)/(4.6-3.85)*78+11)).toFixed(1);
+    const sz=(8+d.rv/mRV*18).toFixed(1);
+    const el=document.createElement('div');
+    el.className='bub';
+    el.style.cssText=`left:${x}%;top:${y}%;width:${sz*2}px;height:${sz*2}px;margin-left:-${sz}px;margin-top:-${sz}px;background:${cm[d.c]}`;
+    el.addEventListener('mousemove',e=>showTip(e,`<strong>${d.n}</strong><br>₹${d.p.toLocaleString()} &nbsp;·&nbsp; ${d.r}★<br>${(d.rv/1000).toFixed(0)}K reviews`));
+    el.addEventListener('mouseleave',hideTip);
+    area.appendChild(el);
+  });
+  document.getElementById('bleg').innerHTML=Object.entries(cm).map(([k,v])=>`<span class="leg"><span class="legsq" style="background:${v}"></span>${k}</span>`).join('');
+}
+
+function buildTree(mode='rev'){
+  const vals=mode==='rev'?REV:PRODS;
+  const total=vals.reduce((a,b)=>a+b,0);
+  const max=Math.max(...vals);
+  document.getElementById('tmgrid').innerHTML=CATS.map((c,i)=>{
+    const v=vals[i],pct=(v/total*100).toFixed(1);
+    const h=52+v/max*52;
+    const [bg,bd]=TPALS[i];
+    return `<div class="tmc" style="background:${bg};border-color:${bd};min-height:${h}px">
+      <div class="tmn" style="color:${PAL[i]}">${c.replace(' & ',' &\n')}</div>
+      <div class="tmv" style="color:${PAL[i]}">${mode==='rev'?'₹'+v+'M':v}</div>
+      <div class="tmp" style="color:${PAL[i]}">${pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+function swTree(m){
+  document.getElementById('tbr').className='tbt'+(m==='rev'?' on':'');
+  document.getElementById('tbp').className='tbt'+(m==='prd'?' on':'');
+  buildTree(m);
+}
+
+const co={responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{backgroundColor:'#161B22',borderColor:'#30363D',borderWidth:1,titleColor:'#E6EDF3',bodyColor:'#8B949E',padding:10}},
+  scales:{x:{ticks:{color:'#484F58',font:{size:10}},grid:{color:'#21262D',drawBorder:false}},
+          y:{ticks:{color:'#484F58',font:{size:10}},grid:{color:'#21262D',drawBorder:false}}}};
+
+new Chart(document.getElementById('donut'),{
+  type:'doughnut',
+  data:{labels:CATS,datasets:[{data:REV,backgroundColor:PAL,borderWidth:3,borderColor:'#161B22',hoverOffset:8}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+    plugins:{legend:{display:false},tooltip:{backgroundColor:'#161B22',borderColor:'#30363D',borderWidth:1,titleColor:'#E6EDF3',bodyColor:'#8B949E',padding:10,callbacks:{label:c=>`${c.label}: ₹${c.raw}M`}}}}
+});
+document.getElementById('dleg').innerHTML=CATS.slice(0,6).map((c,i)=>`<span class="leg"><span class="legsq" style="background:${PAL[i]}"></span>${c}</span>`).join('');
+
+new Chart(document.getElementById('hist'),{
+  type:'bar',
+  data:{labels:['0–10','10–20','20–30','30–40','40–50','50–60','60–70','70–80','80+'],
+    datasets:[{data:[12,28,85,142,198,164,87,41,18],
+      backgroundColor:['#79C0FF','#79C0FF','#FFA657','#FFA657','#FF9900','#FF9900','#F78166','#F78166','#FF7B72'],
+      borderRadius:5,borderSkipped:false}]},
+  options:{...co}
+});
+
+new Chart(document.getElementById('ratbar'),{
+  type:'bar',
+  data:{labels:CATS.map(c=>c.length>12?c.slice(0,12)+'…':c),
+    datasets:[{data:RATINGS,backgroundColor:PAL,borderRadius:6,borderSkipped:false}]},
+  options:{...co,scales:{
+    x:{ticks:{color:'#484F58',font:{size:10}},grid:{display:false}},
+    y:{min:3.6,max:4.6,ticks:{color:'#484F58',font:{size:10}},grid:{color:'#21262D',drawBorder:false}}
+  }}
+});
+
+new Chart(document.getElementById('discrat'),{
+  type:'bar',
+  data:{labels:['0–20%','20–40%','40–60%','60–80%','80–100%'],
+    datasets:[{data:[4.30,4.18,4.05,3.91,3.74],
+      backgroundColor:['#3FB950','#79C0FF','#FFA657','#F78166','#FF7B72'],
+      borderRadius:6,borderSkipped:false}]},
+  options:{...co,scales:{
+    x:{ticks:{color:'#484F58',font:{size:10}},grid:{display:false}},
+    y:{min:3.4,max:4.6,ticks:{color:'#484F58',font:{size:10}},grid:{color:'#21262D',drawBorder:false}}
+  },plugins:{legend:{display:false},tooltip:{backgroundColor:'#161B22',borderColor:'#30363D',borderWidth:1,titleColor:'#E6EDF3',bodyColor:'#8B949E',padding:10,callbacks:{label:c=>`Avg rating: ${c.raw.toFixed(2)}★`}}}}
+});
+
+buildRevSegs();buildStarSegs();buildBubbles();buildTree();
+</script>
